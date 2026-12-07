@@ -1,0 +1,20 @@
+# FitLedger — Studio Gym Operations & Accounting System
+
+Sistem manajemen operasional studio gym terintegrasi dengan siklus akuntansi otomatis (*double-entry bookkeeping*) berbasis **PHP (PDO)** dan **MySQL (InnoDB)**.
+
+## Fitur Utama & Implementasi DBMS
+- **23 Tabel Terrelasi (3NF & EERD `ISA`)**: Implementasi *Class Table Inheritance* pada entitas Staf (`instruktur`, `resepsionis`), Pembayaran (`pembayaran_tunai`, `pembayaran_nontunai`), dan Jurnal (`jurnal_umum`, `jurnal_penutup`).
+- **Referential Integrity**: Penerapan konstrain `FOREIGN KEY` dengan kebijakan `ON UPDATE CASCADE`, `ON DELETE CASCADE`, dan `ON DELETE RESTRICT` untuk menjaga jejak audit keuangan.
+- **Database Transaction (ACID)**: Proses transaksi kasir POS dibungkus dengan `beginTransaction()`, `commit()`, dan `rollBack()`.
+- **Database Triggers**:
+  - `trg_potong_stok`: Otomatis mengurangi stok produk saat terjadi penjualan retail.
+  - `trg_auto_jurnal_pembayaran`: Otomatis menjurnal debit-kredit dan memposting ke Buku Besar setiap kali pembayaran masuk.
+- **Database Views**: `v_buku_besar` dan `v_neraca_saldo` untuk menyajikan laporan akuntansi secara dinamis tanpa redundansi data.
+- **Stored Procedure**: `sp_tutup_buku` untuk pembuatan jurnal penutup dan penguncian periode akuntansi.
+
+## Cara Menjalankan di Lokal (Laragon)
+1. Clone atau unduh repository ini ke folder `C:\laragon\www\gym-akuntansi`.
+2. Jalankan servis **Apache** dan **MySQL** pada Laragon.
+3. Buat database baru bernama `gym_akuntansi` di phpMyAdmin, lalu *import* file `gym_akuntansi_final.sql`.
+4. Sesuaikan kredensial koneksi database di file `koneksi.php` (default: host `localhost`, user `root`, password kosong).
+5. Akses aplikasi melalui browser di `http://localhost/gym-akuntansi/index.php`.
