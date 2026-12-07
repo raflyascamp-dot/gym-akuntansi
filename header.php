@@ -23,6 +23,11 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                             DEFAULT: '#0B68F4',
                             dark: '#0852C4',
                             light: '#EBF3FE',
+                        },
+                        emeraldbrand: {
+                            DEFAULT: '#0B68F4',
+                            dark: '#0852C4',
+                            light: '#EBF3FE',
                         }
                     }
                 }
@@ -36,14 +41,14 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             font-family: 'Inter', sans-serif;
         }
         .tabular-nums { font-variant-numeric: tabular-nums; }
-        .clean-card {
+        .clean-card, .bento-card {
             background: #FFFFFF;
             border-radius: 16px;
             border: 1px solid #EEF0F4;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
         }
-        /* Konversi otomatis halaman lain ke tema Clean White & Royal Blue */
-        main .bg-slate-900, main .bento-card {
+        /* Konversi komponen lama ke tema Clean White & Royal Blue */
+        main .bg-slate-900 {
             background-color: #FFFFFF !important;
             border: 1px solid #EEF0F4 !important;
             border-radius: 16px !important;
@@ -59,14 +64,22 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             background-color: #F8FAFC !important;
             color: #64748B !important;
         }
-        main .bg-slate-800, main .bg-emeraldbrand-light {
+        main .bg-slate-800 {
             background-color: #EBF3FE !important;
             color: #0B68F4 !important;
         }
         main .text-white { color: #0F172A !important; }
+        main .banner-blue,
         main .banner-blue .text-white,
+        main .bg-royal,
+        main .bg-royal .text-white,
+        main .bg-emeraldbrand,
         main .bg-emeraldbrand .text-white,
+        main .bg-rose-600,
+        main .bg-rose-600 .text-white,
+        main .bg-rose-500,
         main button.bg-emeraldbrand,
+        main button.bg-royal,
         main button.bg-sky-500,
         main button.bg-emerald-500,
         main button.bg-amber-500 {
@@ -74,10 +87,10 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         }
         main .text-slate-100, main .text-slate-200, main .text-slate-300 { color: #334155 !important; }
         main .text-slate-400, main .text-slate-500 { color: #64748B !important; }
-        main .text-sky-400, main .text-sky-300, main .text-emerald-400, main .text-emerald-300, main .text-emeraldbrand {
+        main .text-sky-400, main .text-sky-300, main .text-emerald-400, main .text-emerald-300 {
             color: #0B68F4 !important;
         }
-        main .bg-sky-500, main .bg-emerald-500, main .bg-emeraldbrand {
+        main .bg-sky-500, main .bg-emerald-500 {
             background-color: #0B68F4 !important;
             color: #FFFFFF !important;
             border-radius: 8px !important;
@@ -87,7 +100,6 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             color: #FFFFFF !important;
             border-radius: 8px !important;
         }
-        main .ring-emeraldbrand { --tw-ring-color: #0B68F4 !important; }
         main .divide-slate-800 > :not([hidden]) ~ :not([hidden]) { border-color: #F1F5F9 !important; }
         main .border-slate-800, main .border-slate-700 { border-color: #E2E8F0 !important; }
     </style>
